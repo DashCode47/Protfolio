@@ -1,14 +1,12 @@
 # Portfolio 2025 - David Lozada
 
-Portfolio profesional desarrollado con React y Tailwind CSS.
+Portfolio profesional de David Lozada, hecho con React, Vite y CSS.
 
-## Características
+## Estructura
 
-- ✨ Diseño moderno y responsive
-- 🌙 Modo oscuro integrado
-- 📱 Totalmente responsive
-- ⚡ Construido con Vite para máximo rendimiento
-- 🎨 Tailwind CSS para estilos
+- `src/data/content.js`: todos los textos (EN/ES), proyectos e historial
+- `src/components/Trace.jsx`: la línea que sigue el scroll
+- `src/index.css`: estilos
 
 ## Instalación
 

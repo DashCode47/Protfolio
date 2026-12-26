@@ -1,189 +1,179 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-.material-symbols-outlined {
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-  font-size: 24px;
+:root {
+  --ink: #0b2e26;
+  --pale: #dcebe0;
+  --signal: #ff5a1f;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
-  @apply bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-300;
+  background: var(--pale);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 Archivo, system-ui, sans-serif;
 }
 
-/* Performance optimizations for animations */
-* {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
-/* Enable hardware acceleration for animated elements */
-.skill-card,
-.project-card,
-.timeline-item,
-.timeline-dot {
-  will-change: transform, opacity;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-}
+h1, h2 { font-weight: 800; line-height: 0.88; letter-spacing: -0.03em; }
+h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+strong { font-weight: 800; }
 
-/* Smooth transitions */
-a, button {
-  transition: transform 0.2s ease, color 0.2s ease, background-color 0.2s ease;
-}
+.lead { font-size: clamp(1.35rem, 2.1vw, 1.9rem); line-height: 1.25; font-weight: 500; text-wrap: balance; }
 
-/* Hero image stunning animations */
-.hero-image-container {
-  will-change: transform;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-}
-
-.hero-gradient-border {
-  will-change: background, background-position;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  animation: gradientRotate 8s ease infinite;
-  transition: opacity 0.3s ease;
-}
-
-.hero-shimmer {
-  animation: shimmer 3s infinite;
-}
-
-@keyframes gradientRotate {
-  0% {
-    background-position: 0% 50%;
-    opacity: 0.6;
-  }
-  50% {
-    background-position: 100% 50%;
-    opacity: 0.8;
-  }
-  100% {
-    background-position: 0% 50%;
-    opacity: 0.6;
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-    opacity: 0;
-  }
-  50% {
-    opacity: 0.5;
-  }
-  100% {
-    background-position: 200% 0;
-    opacity: 0;
-  }
-}
-
-/* Hero description animations */
-.hero-description {
-  will-change: transform, opacity;
-}
-
-.hero-word {
-  will-change: transform, opacity;
+.button {
   display: inline-block;
-  transition: transform 0.2s ease;
+  padding: 0.85rem 1.4rem;
+  background: var(--ink);
+  color: var(--pale);
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover { background: #174f41; }
+
+.actions, .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+
+/* The trace runs over the colour bands and under the content. */
+.page { position: relative; overflow-x: clip; }
+.trace { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.trace path { fill: none; stroke: var(--signal); stroke-width: 10; stroke-linecap: round; }
+.trace circle { fill: var(--signal); }
+.hero > *, .layer > *, .history > *, .response > *, .rail { position: relative; z-index: 2; }
+
+/* First screen */
+.hero {
+  min-height: 100svh;
+  padding: clamp(2rem, 6vh, 4.5rem) var(--gutter) 3rem;
+  display: grid;
+  grid-template-columns: clamp(9rem, 21vw, 21rem) minmax(0, 36rem) 1fr;
+  grid-template-rows: auto 1fr;
+  gap: clamp(2rem, 7vh, 5rem) clamp(1.5rem, 3.5vw, 3.5rem);
+  align-items: start;
+}
+.hero h1 { grid-column: 1 / -1; font-size: 11.4vw; font-stretch: 125%; white-space: nowrap; margin-left: -0.05em; }
+.intro { display: grid; gap: 1.75rem; }
+.facts { display: grid; gap: 0.3rem; }
+.facts button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
 }
 
-.hero-word:hover {
-  transform: translateY(-2px);
-  color: rgb(59, 130, 246);
+.tap {
+  justify-self: end;
+  align-self: center;
+  width: clamp(9rem, 17vw, 15rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--signal);
+  color: var(--ink);
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  text-decoration: none;
+  transition: transform 0.18s ease-out;
+}
+.tap:hover { transform: scale(1.04); }
+.tap:active { transform: scale(0.92); }
+
+/* Layers: letters narrow and the ground darkens with depth. */
+.stack { position: relative; }
+.layer {
+  --step: 0rem;
+  padding: 15rem calc(var(--gutter) + 22rem) 7rem calc(var(--gutter) + 4rem + var(--step));
+}
+.node { position: absolute !important; width: 0; height: 0; margin: 2.5rem 0 0 -4rem; }
+.layer h2 { font-size: clamp(4.5rem, 14vw, 14rem); margin-left: -0.04em; }
+.layer > .lead { margin-top: 1.75rem; max-width: 34rem; }
+.items { margin-top: 4rem; display: grid; gap: 4rem; max-width: 44rem; }
+.items p { margin-top: 0.35rem; max-width: 38rem; }
+.items img { margin-top: 1.5rem; }
+.items .links { margin-top: 0.6rem; font-weight: 700; }
+
+.screen { background: #b9d8c3; }
+.screen h2 { font-stretch: 120%; }
+:lang(es) .screen h2 { font-stretch: 88%; }
+.api { background: #7fb394; --step: 2.5rem; }
+.api h2 { font-stretch: 102%; }
+.model { background: #1f6650; color: #eaf5ed; --step: 5rem; }
+.model h2 { font-stretch: 82%; }
+.core { background: var(--ink); color: #eaf5ed; --step: 7.5rem; }
+.core h2 { font-stretch: 62%; }
+
+/* The request card fills in as the trace goes down. */
+.rail { position: absolute !important; inset: 0 var(--gutter) 0 auto; width: 18rem; pointer-events: none; }
+.request {
+  position: sticky;
+  top: calc(50vh - 9rem);
+  margin: 15rem 0 7rem;
+  padding: 1.25rem 1.4rem;
+  background: #f6fbf7;
+  color: var(--ink);
+  font: 400 0.875rem/1.45 'Spline Sans Mono', monospace;
+  pointer-events: auto;
+}
+.request > p { font-weight: 600; }
+.request ol { margin-top: 1rem; display: grid; gap: 0.7rem; }
+.request li { min-height: 2.9em; }
+.request a { font-weight: 600; text-decoration: none; }
+.request a:hover, .request a[aria-current] { text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 3px; }
+.request span { display: block; visibility: hidden; }
+.request .on span { visibility: visible; }
+
+.history { position: relative; background: var(--pale); padding: 13rem var(--gutter) 7rem calc(var(--gutter) + 4rem); }
+.history h2 { font-size: clamp(2.5rem, 8vw, 8rem); }
+.history ol { margin-top: 4rem; display: grid; gap: 1.75rem; }
+.history li { display: grid; grid-template-columns: 14rem 1fr; gap: 0.25rem 2rem; }
+.history li > span { line-height: 1.5; }
+
+.response { position: relative; background: var(--signal); padding: 15rem var(--gutter) 6rem; }
+.response .node { margin-left: 4rem; margin-top: -4rem; }
+.response h2 { font-size: 17vw; font-stretch: 125%; margin-left: -0.05em; white-space: nowrap; }
+.response .lead { margin: 2rem 0; max-width: 34rem; }
+
+@media (max-width: 1200px) {
+  /* The tap button goes last so the line never crosses the intro text. */
+  .hero { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; gap: 1.75rem 1.25rem; padding-bottom: 1.5rem; }
+  .intro { grid-column: 1 / -1; grid-row: 2; gap: 1.25rem; }
+  .hero img { width: clamp(7rem, 24vw, 14rem); align-self: end; }
+  .hero .tap { width: clamp(8rem, 24vw, 14rem); align-self: end; }
+
+  .layer { --step: 0rem !important; padding: 13rem var(--gutter) 6rem calc(var(--gutter) + 2.25rem); }
+  .history { padding: 11rem var(--gutter) 5rem calc(var(--gutter) + 2.25rem); }
+  .node { margin-left: -2.25rem; }
+  .layer h2 { font-size: 19vw; }
+  .trace path { stroke-width: 7; }
+  .trace circle { r: 8px; }
+
+  .rail { inset: 0; width: auto; display: flex; flex-direction: column; justify-content: flex-end; }
+  .request { top: auto; bottom: 0; margin: 0; padding: 0.7rem var(--gutter); }
+  .request > p, .request li:not([data-current]) { display: none; }
+  .request ol { margin: 0; }
+  .request li { min-height: 0; display: flex; gap: 1em; font-size: 0.8125rem; }
+  .request span { visibility: visible; }
 }
 
-/* Dark mode adjustments for hero image */
-.dark .hero-gradient-border {
-  opacity: 0.4;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tap { transition: none; }
 }
 
-.dark .hero-image-container {
-  box-shadow: 0 0 30px rgba(59, 130, 246, 0.4), 0 0 60px rgba(139, 92, 246, 0.3) !important;
+@media (max-width: 600px) {
+  .hero h1 { font-size: 20vw; white-space: normal; font-stretch: 112%; }
+  .history li { grid-template-columns: 1fr; }
 }
-
-.dark .hero-word:hover {
-  color: rgb(96, 165, 250);
-}
-
-/* Splash Screen Animations */
-.splash-logo {
-  animation: logoFloat 3s ease-in-out infinite;
-}
-
-.splash-logo-core {
-  will-change: transform;
-  transform-origin: center;
-}
-
-.splash-logo-ring-outer {
-  will-change: transform;
-  transform-origin: center;
-  border-style: solid;
-}
-
-.splash-logo-ring-middle {
-  will-change: transform, opacity;
-  transform-origin: center;
-  border-style: solid;
-}
-
-.splash-logo-particle {
-  will-change: transform, opacity;
-  filter: blur(1px);
-}
-
-@keyframes logoFloat {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-  }
-  50% {
-    transform: translateY(-10px) scale(1.05);
-  }
-}
-
-.splash-letter {
-  will-change: transform, opacity;
-  transform-origin: center;
-}
-
-.splash-particle {
-  will-change: transform, opacity;
-  pointer-events: none;
-}
-
-.splash-shape {
-  will-change: transform, opacity;
-  pointer-events: none;
-}
-
-.splash-dot {
-  will-change: transform, opacity;
-}
-
-/* Smooth transitions for splash screen */
-.splash-screen-enter {
-  opacity: 0;
-}
-
-.splash-screen-enter-active {
-  opacity: 1;
-  transition: opacity 0.3s ease;
-}
-
-.splash-screen-exit {
-  opacity: 1;
-}
-
-.splash-screen-exit-active {
-  opacity: 0;
-  transition: opacity 0.8s ease;
-}
-
